@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { IntroProvider } from "@/components/IntroProvider";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -32,7 +33,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Payal Kapse — Full-Stack Web Developer & Portfolio",
   description:
-    "TYBSc Computer Science student and full-stack web developer who also designs, markets and creates AI video.",
+    "TYBSc Computer Science student and full-stack web developer who designs, markets and creates with AI.",
   other: {
     "theme-color": "#1A0D12",
   },
@@ -48,9 +49,19 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${newsreader.variable} ${jetbrainsMono.variable} scroll-smooth`}
       style={{ colorScheme: "dark" }}
+      suppressHydrationWarning
     >
       <head>
         <meta name="theme-color" content="#1A0D12" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('payal_intro_seen')==='1'){document.documentElement.dataset.introSeen='1';}}catch(e){}",
+          }}
+        />
+        <noscript>
+          <style>{`#intro-curtain{display:none!important;}.hero-noscript-visible{opacity:1!important;transform:none!important;}`}</style>
+        </noscript>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -94,10 +105,12 @@ export default function RootLayout({
           />
         </div>
 
-        {/* Content Container (Layered above Orbs) */}
-        <div className="relative z-10 min-h-screen flex flex-col flex-1">
-          {children}
-        </div>
+        {/* Content Container (Layered above Orbs and Cursor Spotlight) */}
+        <IntroProvider>
+          <div className="relative z-10 min-h-screen flex flex-col flex-1">
+            {children}
+          </div>
+        </IntroProvider>
       </body>
     </html>
   );

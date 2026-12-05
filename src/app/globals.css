@@ -24,6 +24,15 @@
   --glass-bg-strong: rgba(255, 235, 240, 0.10);
   --glass-border: rgba(255, 255, 255, 0.14);
 
+  /* Hero Deck Glass Tokens */
+  --hero-glass-bg: linear-gradient(135deg, rgba(255, 235, 240, 0.16) 0%, rgba(255, 235, 240, 0.05) 100%);
+  --hero-glass-bg-center: linear-gradient(135deg, rgba(255, 235, 240, 0.22) 0%, rgba(255, 235, 240, 0.05) 100%);
+  --hero-glass-border: rgba(255, 255, 255, 0.20);
+  --hero-glass-border-hover: rgba(255, 255, 255, 0.35);
+  --hero-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 20px 50px -12px rgba(0, 0, 0, 0.55);
+  --hero-glass-shadow-center: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(255, 255, 255, 0.06), 0 20px 50px -12px rgba(0, 0, 0, 0.55), 0 0 35px rgba(240, 138, 163, 0.22);
+  --hero-glass-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 28px 60px -12px rgba(0, 0, 0, 0.65), 0 0 30px rgba(240, 138, 163, 0.25);
+
   /* Shadows */
   --shadow-dark: 0 16px 40px -8px rgba(0, 0, 0, 0.5);
   --shadow-center-card: 0 16px 40px -8px rgba(0, 0, 0, 0.5), 0 0 40px rgba(240, 138, 163, 0.18);
@@ -40,6 +49,9 @@
     padding: 0;
     color-scheme: dark;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     overscroll-behavior: none;
   }
@@ -49,7 +61,11 @@
   main > :last-child {
     margin-bottom: 0 !important;
   }
+  section, [id] {
+    scroll-margin-top: 96px;
+  }
 }
+
 
 .material-symbols-outlined {
   font-family: 'Material Symbols Outlined', sans-serif;
@@ -251,11 +267,48 @@ body {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 40px -8px rgba(0, 0, 0, 0.5);
 }
 
+/* Hero Glass Card Utilities */
+.hero-glass-card {
+  position: relative;
+  background: var(--hero-glass-bg);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid var(--hero-glass-border);
+  box-shadow: var(--hero-glass-shadow);
+  overflow: hidden;
+}
+
+.hero-glass-card-center {
+  position: relative;
+  background: var(--hero-glass-bg-center);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1.5px solid #F08AA3;
+  box-shadow: var(--hero-glass-shadow-center);
+  overflow: hidden;
+}
+
+/* Soft diagonal sheen highlight clipped to card radius */
+.hero-glass-card::before,
+.hero-glass-card-center::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.18), transparent 40%);
+  pointer-events: none;
+  z-index: 1;
+}
+
 /* Fallback for browsers that do not support backdrop-filter */
 @supports not (backdrop-filter: blur(1px)) {
   .glass,
   .glass-strong {
     background: rgba(38, 20, 27, 0.92);
+  }
+  .hero-glass-card,
+  .hero-glass-card-center {
+    background: rgba(38, 20, 27, 0.88) !important;
   }
 }
 
@@ -266,12 +319,19 @@ body {
     backdrop-filter: blur(12px) saturate(150%);
     -webkit-backdrop-filter: blur(12px) saturate(150%);
   }
+  .hero-glass-card,
+  .hero-glass-card-center {
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+  }
 }
 
 /* Accessibility: Under prefers-reduced-transparency, use solid surfaces */
 @media (prefers-reduced-transparency: reduce) {
   .glass,
-  .glass-strong {
+  .glass-strong,
+  .hero-glass-card,
+  .hero-glass-card-center {
     background: #26141B !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -331,14 +391,77 @@ body {
   will-change: transform;
 }
 
-/* Disable drift under prefers-reduced-motion */
+/* Hero-specific subtle orb drift (12px to 20px, 20s-30s, transform only) */
+@keyframes hero-orb-drift-center {
+  0% {
+    transform: translate(-50%, -50%) translate(0px, 0px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translate(10px, -14px);
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(0px, 0px);
+  }
+}
+
+@keyframes hero-orb-drift-left {
+  0% {
+    transform: translate(-50%, -50%) translate(0px, 0px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translate(-12px, 16px);
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(0px, 0px);
+  }
+}
+
+@keyframes hero-orb-drift-right {
+  0% {
+    transform: translate(-50%, -50%) translate(0px, 0px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translate(14px, 12px);
+  }
+  100% {
+    transform: translate(-50%, -50%) translate(0px, 0px);
+  }
+}
+
+.hero-orb-center {
+  animation: hero-orb-drift-center 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-orb-left {
+  animation: hero-orb-drift-left 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-orb-right {
+  animation: hero-orb-drift-right 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Disable drift and smooth scroll under prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .orb-wine,
   .orb-rose,
-  .orb-magenta {
+  .orb-magenta,
+  .hero-orb-center,
+  .hero-orb-left,
+  .hero-orb-right {
     animation: none !important;
     transform: none !important;
   }
+}
+
+/* Hide intro curtain synchronously before paint on repeat session visits */
+html[data-intro-seen="1"] #intro-curtain {
+  display: none !important;
 }
 
 /* Selection Color (rgba(240,138,163,0.35)) */

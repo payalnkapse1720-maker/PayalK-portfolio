@@ -42,10 +42,10 @@ export const heroContent: HeroContent = {
   headline: {
     start: "Full-stack ",
     accent: "web developer",
-    end: " who also designs, markets and creates AI video.",
+    end: " who designs, markets and creates with AI.",
   },
   subtext:
-    "TYBSc Computer Science student building complete web apps, from the interface to the database. I also create AI video, run digital marketing and design in Canva.",
+    "TYBSc Computer Science student building fast, responsive websites, from the interface to the database. I also create AI-powered video and content, and handle digital marketing and visual design.",
   ctaPrimary: {
     text: "View Projects",
     href: "#projects",
@@ -64,12 +64,12 @@ export const heroContent: HeroContent = {
     },
     {
       id: "ai-video",
-      name: "AI Video",
+      name: "AI Video & Prompting",
       icon: "movie_filter",
     },
     {
       id: "graphic-design",
-      name: "Graphic Design (Canva)",
+      name: "Visual Design",
       icon: "draw",
     },
   ],
@@ -88,7 +88,7 @@ export const heroContent: HeroContent = {
       index: 1,
       badge: "CORE FOCUS",
       title: "Full-Stack Web Development",
-      description: "Frontend to backend: I design, build and ship complete web apps.",
+      description: "I design, build and ship complete websites, from interface to database.",
       icon: "layers",
       isHighlight: true,
       chips: ["HTML", "CSS", "JavaScript", "Next.js"],
@@ -98,7 +98,7 @@ export const heroContent: HeroContent = {
       index: 2,
       badge: "SERVER & DATA",
       title: "Backend",
-      description: "Reliable APIs, asynchronous server workflows, structured schemas and data pipelines.",
+      description: "Forms, databases and server-side logic behind the interface.",
       icon: "database",
       chips: ["MySQL"],
     },

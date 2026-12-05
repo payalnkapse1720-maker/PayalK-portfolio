@@ -266,15 +266,18 @@ These rules override the Stitch HTML reference wherever they differ:
 11. **Mobile rules:** Single column, tap targets of at least 44px, no horizontal scroll, carousels use scroll-snap.
 12. **Positioning:** Web development is Payal's core strength. Digital marketing, AI video and graphic design (Canva) are supporting skills and must always appear secondary to web development in size, order and emphasis.
 13. **Education:** Payal is pursuing TYBSc (Third Year B.Sc.) in Computer Science. Use "TYBSc Computer Science" everywhere. Replace any "2nd-year" or "B.Tech" wording from Stitch. College and university names are bracketed placeholders: [College Name], [University].
-14. **Hero headline:** "Full-stack web developer who also designs, markets and creates AI video." The italic accent word color #E0558F applies to "web developer", not to "AI video". Hero badge text: "TYBSc COMPUTER SCIENCE".
-15. **Hero deck:** Exactly 3 cards: Frontend (left), Full-Stack Web Development (center, larger, highlighted, "CORE FOCUS" badge), Backend (right). The deck is always fanned. There is no stack or restack toggle and no "click to fan out" hint. Hover lifts a card; nothing is click-dependent.
-16. **Secondary skills banner:** Under the deck, show a row of 3 small pills: "Digital Marketing", "AI Video", "Graphic Design (Canva)", with a mono label "ALSO SKILLED IN".
+14. **Hero headline:** "Full-stack web developer who designs, markets and creates with AI." The italic #F08AA3 accent applies to "web developer" only. Hero badge text: "TYBSc COMPUTER SCIENCE".
+15. **Hero deck:** Exactly 3 cards: Frontend (left), Full-Stack Web Development (center, larger, highlighted, "CORE FOCUS" badge; description: "I design, build and ship complete websites, from interface to database."), Backend (right; description: "Forms, databases and server-side logic behind the interface."). The deck is always fanned. There is no stack or restack toggle and no "click to fan out" hint. Hover lifts a card; nothing is click-dependent.
+16. **Secondary skills banner:** Under the deck, show a row of 3 small pills: "Digital Marketing", "AI Video & Prompting", "Visual Design", with a mono label "ALSO SKILLED IN".
 17. **Header badge:** Header badge next to the name reads "FULL-STACK DEVELOPER" instead of "CREATIVE TECHNOLOGIST".
 18. **Skills section:** Development is the featured card (larger or first, with a "CORE" badge); Digital Marketing, AI Video and Graphic Design are visually secondary.
 19. **Experience section:** The education entry reads "TYBSc Computer Science, [College Name], [University], [Year range]".
-20. **Page metadata description:** "TYBSc Computer Science student and full-stack web developer who also designs, markets and creates AI video."
+20. **Page metadata description:** "TYBSc Computer Science student and full-stack web developer who designs, markets and creates with AI."
 21. **Theme:** single dark wine night theme using the tokens above. They replace every color in DESIGN_SPEC.md and earlier rules; layout, spacing and typography still follow the Stitch design. Old pink hex values in any prompt map to the closest token: #E0558F is button, #F472A8 is accent, #FCE4EC is tint, #F3D3DF is border, #1C1C28 is text, #55556A is muted text, white surfaces are card surface. Never hard-code colors.
 22. **Glass:** all cards use the .glass utility and tokens; never hard-code glass values.
+23. **Every section heading and card is wrapped in Reveal or Stagger; motion uses transform and opacity only.**
+24. **Copy scope:** Never claim app development or mobile apps; say 'websites'. App Development stays 'coming-soon'. Do not name Canva in hero copy.
+
 
 
 
