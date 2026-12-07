@@ -1,6 +1,10 @@
 import { siteConfig } from "@/content/siteConfig";
 
 export function Footer() {
+  const visibleLinks = siteConfig.footer.links.filter(
+    (link) => link.href.trim().length > 0
+  );
+
   return (
     <footer
       className="w-full bg-transparent mt-space-xl"
@@ -16,11 +20,11 @@ export function Footer() {
           </p>
         </div>
         <div className="flex items-center gap-6">
-          {siteConfig.footer.links.map((link) => (
+          {visibleLinks.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              className="font-label-sm text-label-sm uppercase tracking-wider transition-colors py-2 min-h-[44px] flex items-center hover:text-accent"
+              className="font-label-sm text-[13px] uppercase tracking-wider transition-colors py-2 min-h-[44px] flex items-center hover:text-accent"
               style={{ color: "var(--text-muted)" }}
               target={link.href.startsWith("http") ? "_blank" : undefined}
               rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}

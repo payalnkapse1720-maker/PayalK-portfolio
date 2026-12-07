@@ -31,12 +31,12 @@ export const aboutContent: AboutContent = {
     height: 800,
   },
   paragraphs: [
-    "TYBSc Computer Science student who builds responsive websites and web apps from the interface to the database.",
-    "I also create AI video, edit with Canva and CapCut or VN, and manage social media content.",
+    "TYBSc Computer Science student who builds fast, responsive websites, from the interface to the database.",
+    "I also create AI-powered video and content, and handle digital marketing and visual design.",
   ],
   statChips: [
     "4 client sites live",
     "Frontend + Backend",
-    "AI video · Canva · Social media",
+    "AI video · Design · Social media",
   ],
 };

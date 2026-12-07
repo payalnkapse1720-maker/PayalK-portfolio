@@ -1,9 +1,12 @@
+export type SkillStatus = "active" | "coming-soon";
+
 export interface SkillCategory {
   id: string;
   category: string;
   title: string;
   description: string;
   icon: string;
+  status: SkillStatus;
   isCore?: boolean;
   chips: string[];
 }
@@ -28,8 +31,9 @@ export const skillsContent: SkillsContent = {
       category: "ENGINEERING",
       title: "Development",
       description:
-        "Building responsive, accessible web systems, full-stack microservices, and reactive user interfaces.",
+        "Building responsive, accessible websites and reliable interfaces from the UI to the database.",
       icon: "terminal",
+      status: "active",
       isCore: true,
       chips: ["HTML", "CSS", "JavaScript", "Next.js"],
     },
@@ -38,27 +42,40 @@ export const skillsContent: SkillsContent = {
       category: "STRATEGY",
       title: "Digital Marketing",
       description:
-        "Data-backed acquisition funnels, behavioral audience segmentation, and organic search engineering.",
+        "Data-backed acquisition funnels, behavioral audience segmentation, and organic search growth.",
       icon: "trending_up",
+      status: "active",
       chips: ["Social media", "Content creation", "Instagram", "YouTube"],
     },
     {
       id: "ai-video",
       category: "GENERATIVE",
-      title: "AI Video Creation",
+      title: "AI Video & Prompting",
       description:
-        "Pioneering narrative workflows using state-of-the-art diffusion motion models and post-production craft.",
+        "Pioneering narrative workflows using modern diffusion motion models and post-production craft.",
       icon: "movie_filter",
+      status: "active",
       chips: ["AI tools", "CapCut", "VN", "Canva AI"],
     },
     {
-      id: "graphic-design",
+      id: "visual-design",
       category: "AESTHETICS",
-      title: "Graphic Design",
+      title: "Visual Design",
       description:
         "Editorial typography, modular design systems, brand guidelines, and high-conversion graphic collateral.",
       icon: "draw",
+      status: "active",
       chips: ["Canva", "Graphic design"],
+    },
+    {
+      id: "app-development",
+      category: "EXPANSION",
+      title: "App Development",
+      description:
+        "Not yet active. This will be added with my first client project.",
+      icon: "lock",
+      status: "coming-soon",
+      chips: [],
     },
   ],
 };
