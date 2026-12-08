@@ -22,8 +22,8 @@ export interface ProjectsContent {
 export const projectsContent: ProjectsContent = {
   sectionId: "projects",
   badge: "SELECTED WORK",
-  heading: "Functional systems built with precision.",
-  subheading: "5 Client & Production Builds",
+  heading: "Websites built for real clients.",
+  subheading: "4 live, 1 in progress",
   projects: [
     {
       id: "nirva-cottage",

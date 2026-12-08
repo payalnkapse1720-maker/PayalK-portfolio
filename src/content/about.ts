@@ -20,9 +20,9 @@ export const aboutContent: AboutContent = {
   sectionId: "about",
   badge: "ABOUT",
   heading: {
-    start: "Building thoughtful web products with ",
+    start: "Building fast, clean websites with ",
     accent: "purpose",
-    end: " and precision.",
+    end: " and care.",
   },
   image: {
     src: "/payal.jpg",

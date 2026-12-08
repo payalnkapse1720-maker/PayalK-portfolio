@@ -249,8 +249,8 @@ function HeroDeckCard({
     card.index === 0
       ? "calc(50% - 1.5 * var(--card-w) + 16px)"
       : card.index === 2
-      ? "calc(50% + 0.5 * var(--card-w) - 16px)"
-      : "calc(50% - 0.5 * var(--card-w))";
+        ? "calc(50% + 0.5 * var(--card-w) - 16px)"
+        : "calc(50% - 0.5 * var(--card-w))";
 
   const zIndex = isElevated ? 50 : isCenter ? 30 : 20;
 
@@ -274,9 +274,8 @@ function HeroDeckCard({
         onPointerLeave={handlePointerLeave}
         onFocus={() => setIsElevated(true)}
         onBlur={() => setIsElevated(false)}
-        className={`hero-noscript-visible w-full h-full rounded-3xl p-6 lg:p-7 cursor-pointer select-none outline-none flex flex-col justify-between transition-[border-color,box-shadow] duration-200 ${
-          isCenter ? "hero-glass-card-center" : "hero-glass-card"
-        }`}
+        className={`hero-noscript-visible w-full h-full rounded-3xl p-6 lg:p-7 cursor-pointer select-none outline-none flex flex-col justify-between transition-[border-color,box-shadow] duration-200 ${isCenter ? "hero-glass-card-center" : "hero-glass-card"
+          }`}
         style={{
           transformPerspective: 1000,
           y: combinedY,
@@ -287,13 +286,13 @@ function HeroDeckCard({
           borderColor: isElevated
             ? "var(--hero-glass-border-hover)"
             : isCenter
-            ? "#F08AA3"
-            : "var(--hero-glass-border)",
+              ? "#F08AA3"
+              : "var(--hero-glass-border)",
           boxShadow: isElevated
             ? "var(--hero-glass-shadow-hover)"
             : isCenter
-            ? "var(--hero-glass-shadow-center)"
-            : "var(--hero-glass-shadow)",
+              ? "var(--hero-glass-shadow-center)"
+              : "var(--hero-glass-shadow)",
         }}
       >
         {/* Moving inner highlight */}
@@ -400,6 +399,7 @@ export function HeroSection() {
   const startWords = heroContent.headline.start.trim().split(" ").filter(Boolean);
   const accentWords = heroContent.headline.accent.trim().split(" ").filter(Boolean);
   const endWords = heroContent.headline.end.trim().split(" ").filter(Boolean);
+  const fullHeadline = `${heroContent.headline.start}${heroContent.headline.accent}${heroContent.headline.end}`;
 
   // Mobile carousel order: Full-Stack (index 1) first, then Frontend (0), Backend (2)
   const mobileCards = [heroContent.cards[1], heroContent.cards[0], heroContent.cards[2]];
@@ -437,12 +437,14 @@ export function HeroSection() {
         {/* 2. Hero Headline & Subtext */}
         <div className="max-w-4xl mx-auto text-center">
           <h1
+            aria-label={fullHeadline}
             className="font-headline-lg text-[42px] md:text-[62px] lg:text-[72px] leading-[1.08] tracking-[-0.02em] font-semibold mb-6 flex flex-wrap justify-center gap-x-[0.26em] gap-y-1"
             style={{ color: "var(--text-primary)" }}
           >
             {startWords.map((word, idx) => (
               <span
                 key={`s-${idx}`}
+                aria-hidden="true"
                 className="overflow-hidden inline-block align-bottom pb-1 -mb-1"
               >
                 <motion.span
@@ -453,32 +455,37 @@ export function HeroSection() {
                         ? { opacity: 1 }
                         : { y: "0%", opacity: 1 }
                       : shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { y: "110%", opacity: 1 }
+                        ? { opacity: 0 }
+                        : { y: "110%", opacity: 1 }
                   }
                   transition={
                     shouldReduceMotion
                       ? { duration: 0.4, ease: "easeOut" }
                       : {
-                          duration: 0.7,
-                          delay: 0.08 + idx * 0.06,
-                          ease: [0.16, 1, 0.3, 1],
-                        }
+                        duration: 0.7,
+                        delay: 0.08 + idx * 0.06,
+                        ease: [0.16, 1, 0.3, 1],
+                      }
                   }
                   className="hero-noscript-visible inline-block"
                 >
                   {word}
                 </motion.span>
+                {" "}
               </span>
             ))}
 
             {/* Accent phrase with one-time 1.4s shimmer sweep after headline lands */}
-            <span className="relative inline-flex flex-wrap justify-center gap-x-[0.26em] overflow-hidden align-bottom pb-1 -mb-1 px-1 -mx-1">
+            <span
+              aria-hidden="true"
+              className="relative inline-flex flex-wrap justify-center gap-x-[0.26em] overflow-hidden align-bottom pb-1 -mb-1 px-1 -mx-1"
+            >
               {accentWords.map((word, idx) => {
                 const wordIndex = startWords.length + idx;
                 return (
                   <span
                     key={`a-${idx}`}
+                    aria-hidden="true"
                     className="overflow-hidden inline-block align-bottom pb-1 -mb-1"
                   >
                     <motion.span
@@ -489,23 +496,24 @@ export function HeroSection() {
                             ? { opacity: 1 }
                             : { y: "0%", opacity: 1 }
                           : shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { y: "110%", opacity: 1 }
+                            ? { opacity: 0 }
+                            : { y: "110%", opacity: 1 }
                       }
                       transition={
                         shouldReduceMotion
                           ? { duration: 0.4, ease: "easeOut" }
                           : {
-                              duration: 0.7,
-                              delay: 0.08 + wordIndex * 0.06,
-                              ease: [0.16, 1, 0.3, 1],
-                            }
+                            duration: 0.7,
+                            delay: 0.08 + wordIndex * 0.06,
+                            ease: [0.16, 1, 0.3, 1],
+                          }
                       }
                       className="hero-noscript-visible inline-block italic font-normal"
                       style={{ color: "var(--accent)" }}
                     >
                       {word}
                     </motion.span>
+                    {" "}
                   </span>
                 );
               })}
@@ -538,6 +546,7 @@ export function HeroSection() {
               return (
                 <span
                   key={`e-${idx}`}
+                  aria-hidden="true"
                   className="overflow-hidden inline-block align-bottom pb-1 -mb-1"
                 >
                   <motion.span
@@ -548,22 +557,23 @@ export function HeroSection() {
                           ? { opacity: 1 }
                           : { y: "0%", opacity: 1 }
                         : shouldReduceMotion
-                        ? { opacity: 0 }
-                        : { y: "110%", opacity: 1 }
+                          ? { opacity: 0 }
+                          : { y: "110%", opacity: 1 }
                     }
                     transition={
                       shouldReduceMotion
                         ? { duration: 0.4, ease: "easeOut" }
                         : {
-                            duration: 0.7,
-                            delay: 0.08 + wordIndex * 0.06,
-                            ease: [0.16, 1, 0.3, 1],
-                          }
+                          duration: 0.7,
+                          delay: 0.08 + wordIndex * 0.06,
+                          ease: [0.16, 1, 0.3, 1],
+                        }
                     }
                     className="hero-noscript-visible inline-block"
                   >
                     {word}
                   </motion.span>
+                  {idx < endWords.length - 1 ? " " : ""}
                 </span>
               );
             })}
@@ -578,8 +588,8 @@ export function HeroSection() {
                   ? { opacity: 1 }
                   : { opacity: 1, y: 0 }
                 : shouldReduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, y: 20 }
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 20 }
             }
             transition={{
               duration: 0.55,
@@ -601,8 +611,8 @@ export function HeroSection() {
                   ? { opacity: 1 }
                   : { opacity: 1, y: 0 }
                 : shouldReduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, y: 20 }
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 20 }
             }
             transition={{
               duration: 0.5,
@@ -751,22 +761,21 @@ export function HeroSection() {
                         ? { opacity: 1 }
                         : { opacity: 1, y: 0, scale: 1 }
                       : shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { opacity: 0, y: 40, scale: 0.9 }
+                        ? { opacity: 0 }
+                        : { opacity: 0, y: 40, scale: 0.9 }
                   }
                   transition={
                     shouldReduceMotion
                       ? { duration: 0.4, ease: "easeOut" }
                       : {
-                          type: "spring",
-                          stiffness: 190,
-                          damping: 22,
-                          delay: 0.8 + index * 0.14,
-                        }
+                        type: "spring",
+                        stiffness: 190,
+                        damping: 22,
+                        delay: 0.8 + index * 0.14,
+                      }
                   }
-                  className={`hero-noscript-visible w-[85vw] max-w-[360px] h-[390px] shrink-0 snap-center rounded-3xl p-6 flex flex-col justify-between ${
-                    isCenter ? "hero-glass-card-center" : "hero-glass-card"
-                  }`}
+                  className={`hero-noscript-visible w-[85vw] max-w-[360px] h-[390px] shrink-0 snap-center rounded-3xl p-6 flex flex-col justify-between ${isCenter ? "hero-glass-card-center" : "hero-glass-card"
+                    }`}
                   style={{
                     borderColor: isCenter ? "#F08AA3" : "var(--hero-glass-border)",
                     boxShadow: isCenter
@@ -855,8 +864,8 @@ export function HeroSection() {
                   ? { opacity: 1 }
                   : { opacity: 1, y: 0 }
                 : shouldReduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, y: 16 }
+                  ? { opacity: 0 }
+                  : { opacity: 0, y: 16 }
             }
             transition={{
               duration: 0.45,

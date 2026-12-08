@@ -21,17 +21,17 @@ export interface SkillsContent {
 
 export const skillsContent: SkillsContent = {
   sectionId: "skills",
-  badge: "SKILLS / FANNED STACK",
+  badge: "SKILLS",
   heading: "Disciplines & Focus Areas",
   description:
-    "A disciplined cross-section bridging technical software engineering with high-touch aesthetic direction.",
+    "Web development first, supported by marketing, AI video and design.",
   categories: [
     {
       id: "development",
-      category: "ENGINEERING",
+      category: "WEB",
       title: "Development",
       description:
-        "Building responsive, accessible websites and reliable interfaces from the UI to the database.",
+        "Responsive, accessible websites, from the interface to the database.",
       icon: "terminal",
       status: "active",
       isCore: true,
@@ -39,37 +39,37 @@ export const skillsContent: SkillsContent = {
     },
     {
       id: "digital-marketing",
-      category: "STRATEGY",
+      category: "MARKETING",
       title: "Digital Marketing",
       description:
-        "Data-backed acquisition funnels, behavioral audience segmentation, and organic search growth.",
+        "Social media management and content creation for Instagram, YouTube and Facebook.",
       icon: "trending_up",
       status: "active",
       chips: ["Social media", "Content creation", "Instagram", "YouTube"],
     },
     {
       id: "ai-video",
-      category: "GENERATIVE",
+      category: "AI VIDEO",
       title: "AI Video & Prompting",
       description:
-        "Pioneering narrative workflows using modern diffusion motion models and post-production craft.",
+        "AI video creation, prompting and editing with AI tools, CapCut and VN.",
       icon: "movie_filter",
       status: "active",
       chips: ["AI tools", "CapCut", "VN", "Canva AI"],
     },
     {
       id: "visual-design",
-      category: "AESTHETICS",
+      category: "DESIGN",
       title: "Visual Design",
       description:
-        "Editorial typography, modular design systems, brand guidelines, and high-conversion graphic collateral.",
+        "Social posts, banners and graphics designed in Canva.",
       icon: "draw",
       status: "active",
       chips: ["Canva", "Graphic design"],
     },
     {
       id: "app-development",
-      category: "EXPANSION",
+      category: "NEXT",
       title: "App Development",
       description:
         "Not yet active. This will be added with my first client project.",

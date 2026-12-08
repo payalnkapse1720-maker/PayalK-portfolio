@@ -79,7 +79,7 @@ export const heroContent: HeroContent = {
       index: 0,
       badge: "CLIENT LAYER",
       title: "Frontend",
-      description: "Interactive, fluid responsive interfaces with polished micro-interactions and state flow.",
+      description: "Interactive, responsive interfaces with clean layouts and smooth interactions.",
       icon: "code",
       chips: ["HTML", "CSS", "JavaScript", "Next.js"],
     },

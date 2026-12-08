@@ -40,7 +40,7 @@ function ProjectCard({
               alt={`${project.title} screenshot`}
               fill
               sizes="(max-width: 768px) 84vw, (max-width: 1024px) 45vw, 360px"
-              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
               onError={() => setImageFailed(true)}
             />
           ) : (
@@ -134,20 +134,31 @@ function ProjectCard({
       {/* Bottom Link + Inspect Details Button (No GitHub buttons) */}
       <div>
         <div
-          className="flex items-center justify-between pt-4 mb-4"
+          className="flex items-center justify-between gap-3 pt-4 mb-4"
           style={{ borderTop: "1px solid var(--border)" }}
         >
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-label-sm text-[13px] font-medium inline-flex items-center gap-1.5 min-h-[44px] hover:underline"
+            className="font-label-sm text-[13px] font-medium inline-flex items-center gap-1.5 min-h-[44px] shrink-0 hover:underline"
             style={{ color: "var(--accent)" }}
           >
             <span>{isInProgress ? "View Preview" : "Live Demo"}</span>
             <span className="material-symbols-outlined text-[16px]">
               arrow_outward
             </span>
+          </a>
+
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={project.liveUrl}
+            className="font-label-sm text-[13px] truncate min-h-[44px] inline-flex items-center hover:underline"
+            style={{ color: "var(--text-muted)" }}
+          >
+            {project.liveUrl.replace(/^https?:\/\/(www\.)?/, "")}
           </a>
         </div>
 
@@ -171,6 +182,14 @@ export function ProjectsSection() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const projects = projectsContent.projects;
+  const liveCount = projects.filter((p) => p.status === "Live").length;
+  const inProgressCount = projects.filter((p) => p.status === "In progress").length;
+  const statusSummary = [
+    liveCount > 0 ? `${liveCount} live` : null,
+    inProgressCount > 0 ? `${inProgressCount} in progress` : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
   const activeProject = activeIndex !== null ? projects[activeIndex] : null;
 
   const handleClose = () => setActiveIndex(null);
@@ -213,7 +232,7 @@ export function ProjectsSection() {
                 className="font-label-sm text-[13px]"
                 style={{ color: "var(--text-muted)" }}
               >
-                {projectsContent.subheading}
+                {statusSummary}
               </span>
             </div>
           </div>

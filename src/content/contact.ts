@@ -24,8 +24,8 @@ export interface ContactContent {
 
 export const contactContent: ContactContent = {
   sectionId: "contact",
-  badge: "COMMUNICATION",
-  heading: "Let's build something remarkable.",
+  badge: "CONTACT",
+  heading: "Let's work together.",
   description:
     "Open to freelance website projects, full-stack web development roles, and creative collaborations.",
   form: {

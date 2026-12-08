@@ -21,7 +21,7 @@ function ModalPreviewImage({ project }: { project: ProjectItem }) {
           alt={`${project.title} preview`}
           fill
           sizes="(max-width: 1024px) 90vw, 480px"
-          className="object-cover"
+          className="object-cover object-top"
           onError={() => setImageFailed(true)}
         />
       ) : (

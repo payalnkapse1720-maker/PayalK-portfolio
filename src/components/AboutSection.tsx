@@ -21,9 +21,7 @@ function AnimatedStatChip({
   const targetNumber = match ? Number(match[1]) : null;
   const suffix = match ? match[2] : "";
 
-  const [displayCount, setDisplayCount] = useState<number>(
-    targetNumber !== null && !shouldReduceMotion ? 0 : targetNumber ?? 0
-  );
+  const [displayCount, setDisplayCount] = useState<number>(targetNumber ?? 0);
 
   useEffect(() => {
     if (targetNumber === null || shouldReduceMotion || !isInView || hasAnimatedRef.current) {

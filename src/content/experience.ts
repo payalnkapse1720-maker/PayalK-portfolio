@@ -15,14 +15,14 @@ export interface ExperienceContent {
 
 export const experienceContent: ExperienceContent = {
   sectionId: "experience",
-  badge: "TRAJECTORY",
-  heading: "Academic milestones & professional work.",
+  badge: "EXPERIENCE",
+  heading: "Experience and education.",
   items: [
     {
       id: "freelance-web-developer",
       title: "Freelance Web Developer",
-      organization: "Client projects",
-      chip: "Client projects",
+      organization: "Independent",
+      chip: "Ongoing",
       description:
         "Built and launched websites for four clients across e-commerce, hospitality and business; currently developing a corporate portal.",
     },
